@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import Image from 'next/image';
+import { config } from '@/lib/constants/config';
 import { createClient } from '@/lib/supabase/client';
 
 const SIGNUP_ENABLED = process.env.NEXT_PUBLIC_SIGNUP_ENABLED === 'true';
@@ -66,7 +67,7 @@ export default function LoginForm() {
     <div className="flex min-h-screen items-center justify-center bg-linear-to-br from-primary-white to-primary-yellow/10 dark:from-primary-black dark:to-primary-ochre/20 px-4 py-8">
       <div className="w-full max-w-md rounded-2xl border bg-white/70 backdrop-blur-sm p-6 sm:p-7 shadow-lg dark:bg-zinc-900/70 dark:border-zinc-800">
         <div className="flex flex-col items-center mb-4">
-          <Image src="/logo.webp" alt="Logo financiamientos" width={96} height={96} className="rounded-md" loading="eager" />
+          <Image src="/logo.webp" alt={`Logo ${config.appName}`} width={96} height={96} className="rounded-md" loading="eager" />
           <h1 className="mt-3 text-2xl text-center font-semibold text-primary-black dark:text-primary-gold">Bienvenido</h1>
           <p className="mt-1 text-sm text-primary-black/70 dark:text-primary-gold/70">Inicia sesión para acceder al panel</p>
         </div>

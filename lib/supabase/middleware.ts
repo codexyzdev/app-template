@@ -13,12 +13,19 @@ export async function updateSession(request: NextRequest) {
     },
   });
 
-  const supabase = createServerClient(supabaseUrl!, supabaseKey!, {
+  // Fallback seguro: si faltan variables de Supabase, no intentamos crear el cliente
+  if (!supabaseUrl || !supabaseKey) {
+    return response;
+  }
+
+  const supabase = createServerClient(supabaseUrl, supabaseKey, {
     cookies: {
       getAll() {
         return request.cookies.getAll();
       },
-      setAll(cookiesToSet) {
+      setAll(
+        cookiesToSet: Array<{ name: string; value: string; options?: any }>
+      ) {
         // Escribe primero en la request
         cookiesToSet.forEach(({ name, value }) => request.cookies.set(name, value));
 

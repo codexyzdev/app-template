@@ -22,10 +22,10 @@ export default async function DashboardPage() {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           <DashboardCard title="Clientes" href="/dashboard/customers" description="Gestión de clientes" />
-          <DashboardCard title="Inventario" href="/dashboard/inventory" description="Productos" />
-          <DashboardCard title="Financiamientos" href="/dashboard/loans" description="Gestión de financiamientos" />
-          <DashboardCard title="Pagos pendientes" href="/dashboard/pending-payments" description="Gestión de pagos pendientes" />
-          <DashboardCard title="Ingresos detallados" href="/dashboard/detailed-income" description="Ingresos detallados" />
+          <DashboardCard title="Inventario" href="/dashboard/inventory" description="Inventario y stock" />
+          <DashboardCard title="Finanzas" href="/dashboard/loans" description="Resumen y transacciones" />
+          <DashboardCard title="Pendientes" href="/dashboard/pending-payments" description="Tareas y cobros por realizar" />
+          <DashboardCard title="Reportes" href="/dashboard/detailed-income" description="Informes y métricas" />
         </div>
       </div>
     </main>

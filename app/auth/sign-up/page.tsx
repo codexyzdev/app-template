@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
+import { config } from "@/lib/constants/config";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
 import { ROLE_OPTIONS } from "@/features/users/types/user.types";
@@ -85,13 +86,13 @@ export default function SignUpPage() {
         <div className="flex items-center justify-center md:justify-start space-x-3 mb-4">
           <Image
             src="/logo.webp"
-            alt="Logo Financiamientos"
+            alt={`Logo ${config.appName}`}
             width={40}
             height={40}
             className="rounded-md"
             loading="eager"
           />
-          <span className="text-xl font-bold text-primary-yellow">Financiamientos</span>
+          <span className="text-xl font-bold text-primary-yellow">{config.appName}</span>
         </div>
         <h1 className="mb-2 text-2xl md:text-3xl font-semibold text-primary-black dark:text-primary-gold text-center md:text-left">Crear cuenta</h1>
         {signUpEnabled ? (

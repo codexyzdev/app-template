@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
+import { config } from "@/lib/constants/config";
 
 type Props = {
   isOpen: boolean;
@@ -29,8 +30,8 @@ export default function MobileDrawer({ isOpen, pathname, onClose, displayName, a
         {/* Encabezado del drawer */}
         <div className="p-5 border-b border-primary-gold dark:border-primary-ochre bg-linear-to-r from-primary-yellow/20 to-transparent dark:from-primary-ochre/20 rounded-tr-xl">
           <Link href="/dashboard" className="flex items-center space-x-2" onClick={onClose}>
-            <Image src="/logo.webp" alt="Logo financiamientos" width={32} height={32} className="rounded-md" loading="eager" />
-            <span className="text-lg font-bold text-primary-yellow">Financiamientos</span>
+            <Image src="/logo.webp" alt={`Logo ${config.appName}`} width={32} height={32} className="rounded-md" loading="eager" />
+            <span className="text-lg font-bold text-primary-yellow">{config.appName}</span>
           </Link>
         </div>
         {/* Navegación móvil */}
@@ -98,7 +99,18 @@ export default function MobileDrawer({ isOpen, pathname, onClose, displayName, a
             <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 3.055A9.004 9.004 0 1020.945 13H17a4 4 0 01-4-4V3.055z" />
             </svg>
-            <span>Ingresos detallados</span>
+            <span>Reportes</span>
+          </Link>
+
+          <Link
+            href="/getting-started"
+            className="flex items-center space-x-3 text-primary-black hover:text-primary-red dark:text-primary-gold dark:hover:text-primary-white py-4 px-3 hover:bg-primary-yellow/10 dark:hover:bg-primary-ochre/10 rounded-lg mt-2 transition-all"
+            onClick={onClose}
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+            </svg>
+            <span>Getting Started</span>
           </Link>
         </nav>
         {/* Sección de usuario en móvil */}

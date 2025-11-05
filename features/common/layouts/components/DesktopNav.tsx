@@ -43,6 +43,12 @@ export default function DesktopNav({ pathname, displayName, authLoading, onLogou
         >
           Inicio
         </button>
+        <button
+          className="text-primary-black hover:text-primary-red dark:text-primary-gold dark:hover:text-primary-white"
+          onClick={() => router.push("/getting-started")}
+        >
+          Getting Started
+        </button>
         {pathname !== "/dashboard" && (
           <button
             className="flex items-center p-2 rounded-md text-primary-black bg-primary-yellow/10 hover:bg-primary-yellow/20 dark:text-primary-gold dark:bg-primary-ochre/10 dark:hover:bg-primary-ochre/20"
